@@ -1,0 +1,157 @@
+<view class="identity-container">
+
+  <!-- 进度条 - 根据用户选择调整显示 -->
+  <view class="progress-bar">
+    <view class="progress-step {{step >= 1 ? 'active' : ''}} {{step > 1 ? 'completed' : ''}}">1</view>
+    <view class="progress-line {{step > 1 ? 'completed' : ''}}"></view>
+    <view class="progress-step {{step >= 2 ? 'active' : ''}} {{step > 2 ? 'completed' : ''}}">2</view>
+    <!-- 只有学生才显示第三步 -->
+    <block wx:if="{{selectedCategory === 'student'}}">
+      <view class="progress-line {{step > 2 ? 'completed' : ''}}"></view>
+      <view class="progress-step {{step >= 3 ? 'active' : ''}}">3</view>
+    </block>
+  </view>
+
+  <!-- 步骤1：选择大类 -->
+  <view wx:if="{{step === 1}}">
+    <view class="step-title">选择您的身份</view>
+    <view class="step-subtitle">请选择最符合您当前情况的选项</view>
+    
+    <view class="options-grid">
+      <view 
+        class="option-card {{selectedCategory === 'student' ? 'selected' : ''}}" 
+        bindtap="selectCategory" 
+        data-category="student"
+      >
+        <view class="option-icon">🎓</view>
+        <view class="option-name">我是学生</view>
+      </view>
+      
+      <view 
+        class="option-card {{selectedCategory === 'graduated' ? 'selected' : ''}}" 
+        bindtap="selectCategory" 
+        data-category="graduated"
+      >
+        <view class="option-icon">💼</view>
+        <view class="option-name">我已毕业</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 步骤2：选择子类 -->
+  <view wx:if="{{step === 2}}">
+    <view class="step-title">
+      {{selectedCategory === 'student' ? '选择学习阶段' : '选择英语水平'}}
+    </view>
+    <view class="step-subtitle">请选择最接近您当前水平的选项</view>
+    
+    <view class="options-grid">
+      <block wx:if="{{selectedCategory === 'student'}}">
+        <view 
+          class="option-card {{selectedSubCategory === 'primary' ? 'selected' : ''}}" 
+          bindtap="selectSubCategory" 
+          data-subcategory="primary"
+        >
+          <view class="option-icon">📚</view>
+          <view class="option-name">小学</view>
+        </view>
+        
+        <view 
+          class="option-card {{selectedSubCategory === 'middle' ? 'selected' : ''}}" 
+          bindtap="selectSubCategory" 
+          data-subcategory="middle"
+        >
+          <view class="option-icon">📖</view>
+          <view class="option-name">初中</view>
+        </view>
+        
+        <view 
+          class="option-card {{selectedSubCategory === 'high' ? 'selected' : ''}}" 
+          bindtap="selectSubCategory" 
+          data-subcategory="high"
+        >
+          <view class="option-icon">📝</view>
+          <view class="option-name">高中</view>
+        </view>
+        
+        <view 
+          class="option-card {{selectedSubCategory === 'university' ? 'selected' : ''}}" 
+          bindtap="selectSubCategory" 
+          data-subcategory="university"
+        >
+          <view class="option-icon">🎓</view>
+          <view class="option-name">大学</view>
+        </view>
+      </block>
+      
+      <block wx:else>
+        <block wx:for="{{graduatedLevels}}" wx:key="id">
+          <view 
+            class="option-card {{selectedSubCategory === item.id ? 'selected' : ''}}" 
+            bindtap="selectSubCategory" 
+            data-subcategory="{{item.id}}"
+          >
+            <view class="option-icon">{{item.icon}}</view>
+            <view class="option-name">{{item.name}}</view>
+          </view>
+        </block>
+      </block>
+    </view>
+  </view>
+
+  <!-- 步骤3：仅学生选择具体年级/专业 -->
+  <view wx:if="{{step === 3 && selectedCategory === 'student'}}">
+    <view class="step-title">选择具体年级/专业</view>
+    <view class="step-subtitle">请选择最符合的选项</view>
+    
+    <view class="options-grid">
+      <!-- 如果没有选项，显示提示 -->
+      <view wx:if="{{!stepThreeOptions || stepThreeOptions.length === 0}}" class="no-options-message">
+        没有可用选项，请返回上一步重新选择
+      </view>
+      
+      <!-- 使用直接绑定的数据，而不是调用函数 -->
+      <block wx:for="{{stepThreeOptions}}" wx:key="id">
+        <view 
+          class="option-card {{selectedIdentity === item.id ? 'selected' : ''}}" 
+          bindtap="selectIdentity" 
+          data-identity="{{item.id}}"
+          data-level="{{item.level}}"
+        >
+          <view class="option-icon">{{item.icon || '📋'}}</view>
+          <view class="option-name">{{item.name}}</view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 导航按钮 -->
+  <view class="navigation-buttons">
+    <button 
+      wx:if="{{step > 1}}" 
+      class="back-btn" 
+      bindtap="goBack"
+    >
+      返回
+    </button>
+    
+    <button 
+      wx:if="{{(step === 1) || (step === 2 && selectedCategory === 'student')}}" 
+      class="next-btn cute-button" 
+      bindtap="nextStep"
+      disabled="{{(step === 1 && !selectedCategory) || (step === 2 && !selectedSubCategory)}}"
+    >
+      下一步
+    </button>
+    
+    <button 
+      wx:if="{{(step === 2 && selectedCategory === 'graduated' && selectedSubCategory) || (step === 3 && selectedCategory === 'student')}}" 
+      class="complete-btn cute-button" 
+      bindtap="completeIdentitySetup"
+      disabled="{{(selectedCategory === 'student' && !selectedIdentity) || (selectedCategory === 'graduated' && !selectedSubCategory)}}"
+      loading="{{loading}}"
+    >
+      {{loading ? '设置中...' : '完成设置'}}
+    </button>
+  </view>
+</view>

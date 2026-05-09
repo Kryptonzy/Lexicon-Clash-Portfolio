@@ -1,0 +1,353 @@
+.battle-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20rpx;
+}
+
+/* 顶部信息栏 */
+.top-bar {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 20rpx;
+  padding: 20rpx;
+  margin-bottom: 30rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.players-info {
+  display: flex;
+  gap: 20rpx;
+}
+
+.player {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  position: relative;
+}
+
+.avatar {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+}
+
+.player-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.nickname {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.score {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.is-current {
+  position: absolute;
+  top: -10rpx;
+  right: -10rpx;
+  background: #ff6b6b;
+  color: white;
+  font-size: 20rpx;
+  padding: 4rpx 8rpx;
+  border-radius: 10rpx;
+}
+
+.progress {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+/* 游戏内容区 */
+.game-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 答题界面 */
+.question-container {
+  background: white;
+  border-radius: 20rpx;
+  padding: 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.timer {
+  margin-bottom: 40rpx;
+}
+
+.timer-circle {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: #ff6b6b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 20rpx rgba(255, 107, 107, 0.3);
+}
+
+.timer-text {
+  color: white;
+  font-size: 48rpx;
+  font-weight: bold;
+}
+
+.question {
+  text-align: center;
+  margin-bottom: 60rpx;
+}
+
+.question-title {
+  font-size: 32rpx;
+  color: #666;
+  margin-bottom: 20rpx;
+}
+
+.word {
+  font-size: 64rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+/* 选项区域 */
+.options {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  margin-bottom: 40rpx;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  border-radius: 16rpx;
+  border: 2rpx solid #e0e0e0;
+  background: white;
+  transition: all 0.3s;
+}
+
+.option.selected {
+  border-color: #667eea;
+  background: #f0f4ff;
+}
+
+.option.disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.option-label {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  background: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: #666;
+  margin-right: 20rpx;
+}
+
+.option.selected .option-label {
+  background: #667eea;
+  color: white;
+}
+
+.option-text {
+  flex: 1;
+  font-size: 32rpx;
+  color: #333;
+}
+
+/* 提交按钮 */
+.submit-container {
+  width: 100%;
+}
+
+.submit-btn {
+  width: 100%;
+  background: #667eea;
+  color: white;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  border: none;
+}
+
+.submit-btn.disabled {
+  background: #ccc;
+}
+
+/* 等待和结束界面 */
+.waiting-container, .finished-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 40rpx;
+  background: white;
+  border-radius: 20rpx;
+  text-align: center;
+}
+
+.waiting-icon, .finished-icon {
+  font-size: 120rpx;
+  margin-bottom: 40rpx;
+}
+
+.waiting-text, .finished-text {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.finished-subtitle {
+  font-size: 28rpx;
+  color: #666;
+}
+
+/* 单题结果弹窗 */
+.result-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.result-popup {
+  background: white;
+  border-radius: 20rpx;
+  padding: 60rpx 40rpx;
+  text-align: center;
+  max-width: 80%;
+  box-shadow: 0 10rpx 30rpx rgba(0, 0, 0, 0.3);
+}
+
+.result-icon {
+  font-size: 100rpx;
+  margin-bottom: 30rpx;
+}
+
+.result-text {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.result-detail {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 20rpx;
+}
+
+.result-score {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #4caf50;
+}
+
+/* 🆕 游戏结束弹窗 - 缺少的部分 */
+.game-result-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1001;
+}
+
+.game-result-popup {
+  background: white;
+  border-radius: 24rpx;
+  padding: 80rpx 40rpx;
+  text-align: center;
+  max-width: 85%;
+  min-width: 600rpx;
+  box-shadow: 0 20rpx 60rpx rgba(0, 0, 0, 0.3);
+}
+
+.game-result-title {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 40rpx;
+}
+
+.game-result-title.victory {
+  color: #4caf50;
+}
+
+.game-result-title.defeat {
+  color: #f44336;
+}
+
+.game-result-title.draw {
+  color: #ff9800;
+}
+
+.final-scores {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  margin-bottom: 60rpx;
+  padding: 40rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+}
+
+.my-score, .opponent-score {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 32rpx;
+  padding: 10rpx 0;
+}
+
+.my-score {
+  font-weight: bold;
+  color: #667eea;
+}
+
+.opponent-score {
+  color: #666;
+}
+
+.game-result-popup button {
+  width: 100%;
+  background: #667eea;
+  color: white;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  border: none;
+}

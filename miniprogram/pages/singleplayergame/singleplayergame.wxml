@@ -1,0 +1,146 @@
+<view class="container">
+  <!-- 游戏选择界面 -->
+  <view wx:if="{{viewState === 'selection'}}" class="selection-container">
+    <view class="title-container">
+      <view class="main-title">单人挑战</view>
+      <view class="sub-title">选择一种你喜欢的玩法开始吧！</view>
+    </view>
+
+    <view class="card-grid">
+      <view class="game-card wordle-card" bindtap="navigateToWordle">
+        <image class="card-icon" src="/images/Wordle_Logo.png"></image>
+        <view class="card-title">Wordle 猜词</view>
+        <view class="card-desc">根据提示猜出单词</view>
+      </view>
+
+      <view class="game-card memory-card" bindtap="switchToMemoryMatch">
+        <image class="card-icon" src="/images/memory-game.png"></image>
+        <view class="card-title">记忆卡片</view>
+        <view class="card-desc">考验你的瞬间记忆力</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Wordle 猜词游戏界面 -->
+  <view wx:if="{{viewState === 'wordle_game'}}" class="wordle-container">
+    <view class="wordle-header">
+      <view class="back-btn" bindtap="goToSelectionMenu">返回</view>
+      <view class="title">猜单词挑战</view>
+      <view class="placeholder"></view>
+    </view>
+
+    <view class="grid">
+      <view class="row" wx:for="{{grid}}" wx:key="rowIndex" wx:for-index="rowIndex">
+        <view class="tile {{item.state}}" wx:for="{{item}}" wx:key="colIndex">
+          {{item.letter}}
+        </view>
+      </view>
+    </view>
+
+    <!-- 在 Wordle 游戏的结果提示部分修改按钮绑定 -->
+    <view class="result-toast" wx:if="{{gameStatus !== 'playing'}}">
+      <block wx:if="{{gameStatus === 'won'}}">恭喜你猜对了！🎉</block>
+      <block wx:if="{{gameStatus === 'lost'}}">很遗憾, 正确答案是: <text class="target-word">{{targetWord}}</text></block>
+      <button class="reset-btn" bindtap="initWordleGame">再来一局</button>
+    </view>
+
+    <view class="keyboard">
+      <view class="kb-row" wx:for="{{keyboardRows}}" wx:key="*this">
+        <button 
+          class="key {{keyStates[item] || ''}}" 
+          wx:for="{{item}}" 
+          wx:key="*this" 
+          data-key="{{item}}"
+          bindtap="handleKeyPress">
+          {{item === 'enter' ? 'ENTER' : (item === 'backspace' ? '⌫' : item)}}
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 记忆卡片游戏界面 -->
+  <view wx:if="{{viewState === 'memory_match'}}" class="memory-match-container">
+    <!-- 难度选择界面 -->
+    <view wx:if="{{!isGameStarted}}" class="start-container">
+      <view class="wordle-header">
+        <view class="back-btn" bindtap="goToSelectionMenu">返回</view>
+        <view class="game-title">记忆卡片挑战</view>
+        <view class="placeholder"></view>
+      </view>
+      
+      <view class="game-rules">请选择挑战难度</view>
+      
+      <view class="difficulty-selector">
+        <button class="difficulty-btn easy" bindtap="handleStartGame" data-level="easy">简单 (3x4)</button>
+        <button class="difficulty-btn medium" bindtap="handleStartGame" data-level="medium">中等 (4x5)</button>
+        <button class="difficulty-btn hard" bindtap="handleStartGame" data-level="hard">困难 (6x6)</button>
+      </view>
+      
+      <!-- 排行榜 -->
+      <view class="leaderboard-display-main">
+        <view class="leaderboard-tabs">
+          <view class="tab-item {{currentLeaderboardTab === 'easy' ? 'active' : ''}}" data-tab="easy" bindtap="switchLeaderboardTab">简单榜</view>
+          <view class="tab-item {{currentLeaderboardTab === 'medium' ? 'active' : ''}}" data-tab="medium" bindtap="switchLeaderboardTab">中等榜</view>
+          <view class="tab-item {{currentLeaderboardTab === 'hard' ? 'active' : ''}}" data-tab="hard" bindtap="switchLeaderboardTab">困难榜</view>
+        </view>
+        
+        <view wx:if="{{currentLeaderboardTab === 'easy'}}">
+          <view wx:if="{{leaderboard.easy.length === 0}}" class="no-record">暂无简单难度记录</view>
+          <view class="rank-item" wx:for="{{leaderboard.easy}}" wx:key="index">
+            <image class="rank-avatar" src="{{item.avatarUrl}}"></image>
+            <text class="rank-username">{{item.nickName}}</text>
+            <text class="rank-time">{{item.displayTime}}</text>
+          </view>
+        </view>
+        
+        <view wx:if="{{currentLeaderboardTab === 'medium'}}">
+          <view wx:if="{{leaderboard.medium.length === 0}}" class="no-record">暂无中等难度记录</view>
+          <view class="rank-item" wx:for="{{leaderboard.medium}}" wx:key="index">
+            <image class="rank-avatar" src="{{item.avatarUrl}}"></image>
+            <text class="rank-username">{{item.nickName}}</text>
+            <text class="rank-time">{{item.displayTime}}</text>
+          </view>
+        </view>
+        
+        <view wx:if="{{currentLeaderboardTab === 'hard'}}">
+          <view wx:if="{{leaderboard.hard.length === 0}}" class="no-record">暂无困难难度记录</view>
+          <view class="rank-item" wx:for="{{leaderboard.hard}}" wx:key="index">
+            <image class="rank-avatar" src="{{item.avatarUrl}}"></image>
+            <text class="rank-username">{{item.nickName}}</text>
+            <text class="rank-time">{{item.displayTime}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 游戏进行界面 -->
+    <view wx:if="{{isGameStarted}}" class="game-container level-{{currentDifficulty.levelName}}">
+<!-- In the memory-match-container's game-container section, modify the status-bar -->
+      <view class="status-bar">
+        <view class="back-btn" bindtap="goToSelectionMenu">返回</view>
+        <view class="timer">
+          <image class="timer-icon" src="/images/timer.svg"></image>
+          <text>{{timeDisplay}}</text>
+        </view>
+        
+      </view>
+      
+      <view class="game-board" style="--grid-cols: {{currentDifficulty.cols}};">
+        <view wx:for="{{cards}}" wx:key="id" class="card-container" bindtap="flipCard" data-index="{{index}}">
+          <view class="card-inner {{item.isFlipped ? 'is-flipped' : ''}}">
+            <view class="card-face card-back">
+              <image class="card-logo" src="/images/card_back_logo.png" />
+            </view>
+            <view class="card-face card-front {{item.isMatched ? 'is-matched' : ''}}">
+              <view class="word-content">
+                <view class="word-type">{{item.type}}</view>
+                <view class="word-text">{{item.word}}</view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+      
+    </view>
+  </view>
+</view>

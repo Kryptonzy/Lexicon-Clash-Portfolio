@@ -1,0 +1,113 @@
+<view class="container room-page">
+  <!-- 背景装饰 -->
+  <view class="bg-deco deco-1"></view>
+  <view class="bg-deco deco-2"></view>
+  <view class="bg-deco deco-3"></view>
+  <view class="bg-deco deco-4"></view>
+
+  <!-- 选择界面 -->
+  <view wx:if="{{pageMode === 'selection'}}" class="room-selection">
+    <view class="header">
+      <text class="title">好友对战</text>
+      <text class="subtitle">与好友一起练习单词</text>
+    </view>
+
+    <view class="user-level-info">
+      <text class="level-text">当前等级: {{identityLevel}}</text>
+      <text class="level-desc">将根据您的等级自动选择词书</text>
+    </view>
+
+    <view class="action-buttons">
+      <button class="create-btn" bindtap="quickCreateRoom">创建房间</button>
+      <button class="join-btn" bindtap="showJoinRoomDialog">加入房间</button>
+    </view>
+  </view>
+
+  <!-- 房间内容界面 -->
+  <view wx:elif="{{pageMode === 'room'}}" class="room-content">
+    <!-- 房间信息 -->
+    <view class="room-info">
+      <view class="room-code-section">
+        <text class="room-code-label">房间码</text>
+        <view class="room-code-display">
+          <text class="room-code">{{roomCode}}</text>
+          <button class="copy-btn" bindtap="copyRoomCode" size="mini">复制</button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 玩家信息 -->
+    <view class="players-section">
+      <!-- 房主 -->
+      <view class="player-card host-card">
+        <image class="avatar" src="{{player1.avatarUrl || '/images/default-avatar.png'}}"></image>
+        <view class="player-info">
+          <text class="nickname">{{player1.nickName}}</text>
+          <text class="role">房主</text>
+        </view>
+        <view class="ready-status {{player1.ready ? 'ready' : 'not-ready'}}">
+          <text>{{player1.ready ? '已准备' : '未准备'}}</text>
+        </view>
+      </view>
+
+      <!-- 对手 -->
+      <view class="player-card" wx:if="{{player2}}">
+        <image class="avatar" src="{{player2.avatarUrl || '/images/default-avatar.png'}}"></image>
+        <view class="player-info">
+          <text class="nickname">{{player2.nickName}}</text>
+          <text class="role">玩家</text>
+        </view>
+        <view class="ready-status {{player2.ready ? 'ready' : 'not-ready'}}">
+          <text>{{player2.ready ? '已准备' : '未准备'}}</text>
+        </view>
+      </view>
+
+      <!-- 等待对手 -->
+      <view class="waiting-player" wx:else>
+        <view class="waiting-icon">⏳</view>
+        <text class="waiting-text">等待对手加入...</text>
+        <text class="room-code-hint">分享房间码: {{roomCode}}</text>
+      </view>
+    </view>
+
+    <!-- 底部操作 -->
+    <view class="bottom-actions">
+      <button 
+        class="action-button {{isHost ? 'host-btn' : 'player-btn'}} {{(isHost && !isGameReady) ? 'disabled' : ''}}"
+        bindtap="handleGameAction">
+        <text wx:if="{{isHost}}">{{isGameReady ? '开始游戏' : '等待对手准备'}}</text>
+        <text wx:else>{{myReadyState ? '取消准备' : '准备'}}</text>
+      </button>
+      
+      <button class="back-btn" bindtap="navigateBack">返回</button>
+    </view>
+  </view>
+
+  <!-- 加入房间对话框 -->
+  <view wx:if="{{showJoinDialog}}" class="dialog-overlay">
+    <view class="dialog-content">
+      <view class="dialog-header">
+        <text class="dialog-title">加入房间</text>
+      </view>
+      
+      <view class="dialog-body">
+        <text class="input-label">请输入6位房间码</text>
+        <input 
+          class="room-code-input" 
+          placeholder="请输入房间码" 
+          value="{{inputRoomCode}}"
+          bindinput="onRoomCodeInput"
+          maxlength="6"
+          type="text"
+          auto-focus="true"
+        />
+      </view>
+      
+      <view class="dialog-footer">
+        <button class="cancel-btn" bindtap="hideJoinRoomDialog">取消</button>
+        <button class="confirm-btn" bindtap="confirmJoinRoom">加入</button>
+      </view>
+    </view>
+  </view>
+
+</view>

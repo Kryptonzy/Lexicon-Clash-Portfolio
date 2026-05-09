@@ -1,0 +1,557 @@
+/* pages/battleHistory/battleHistory.wxss */
+
+/* ======================================================= */
+/*  动画定义 */
+/* ======================================================= */
+
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(5deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+@keyframes bounceIn {
+  0% { transform: scale(0.3); opacity: 0; }
+  50% { transform: scale(1.05); }
+  70% { transform: scale(0.9); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes slideIn {
+  0% { transform: translateX(-100%); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+@keyframes wiggle {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(2deg); }
+  75% { transform: rotate(-2deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* ======================================================= */
+/*  页面基础样式 */
+/* ======================================================= */
+
+page {
+  background: linear-gradient(135deg, #FFF9E6 0%, #F0F8FF 100%);
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+.container {
+  position: relative;
+  min-height: 100vh;
+  padding: 0 20rpx 40rpx;
+  box-sizing: border-box;
+}
+
+/* 背景装饰 */
+.bg-deco {
+  position: fixed;
+  opacity: 0.3;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.deco-1 {
+  width: 200rpx;
+  height: 200rpx;
+  background: #FFE4B5;
+  border-radius: 45% 55% 60% 40% / 55% 45% 55% 45%;
+  left: -80rpx;
+  top: 20%;
+  animation: float 8s ease-in-out infinite;
+}
+
+.deco-2 {
+  width: 120rpx;
+  height: 120rpx;
+  background: #E6E6FA;
+  border-radius: 60% 40% 55% 45% / 45% 55% 45% 55%;
+  right: -40rpx;
+  top: 60%;
+  animation: float 10s ease-in-out infinite reverse;
+}
+
+.deco-3 {
+  width: 80rpx;
+  height: 80rpx;
+  background: #FFC0CB;
+  border-radius: 50%;
+  left: 60rpx;
+  bottom: 30%;
+  animation: float 6s ease-in-out infinite;
+}
+
+.deco-4 {
+  width: 150rpx;
+  height: 150rpx;
+  background: #AEEEEE;
+  border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  right: 20rpx;
+  bottom: 15%;
+  animation: float 12s ease-in-out infinite;
+}
+
+/* ======================================================= */
+/*  头部导航 */
+/* ======================================================= */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10rpx);
+  margin: 0 -20rpx 20rpx;
+  padding: 0 20rpx;
+}
+
+.nav-bar {
+  height: 100rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+.back-btn, .share-btn {
+  display: flex;
+  align-items: center;
+  padding: 15rpx 25rpx;
+  background: #fff;
+  border: 3rpx solid #333;
+  border-radius: 25rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  box-shadow: 4rpx 4rpx 0 #333;
+  transition: all 0.1s;
+}
+
+.back-btn:active, .share-btn:active {
+  transform: translate(4rpx, 4rpx);
+  box-shadow: none;
+}
+
+.back-icon {
+  font-size: 32rpx;
+  margin-right: 8rpx;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  text-shadow: 2rpx 2rpx 0 #fff;
+}
+
+/* ======================================================= */
+/*  战绩概览卡片 */
+/* ======================================================= */
+
+.summary-card {
+  background: #fff;
+  border: 5rpx solid #333;
+  border-radius: 30rpx;
+  padding: 40rpx 30rpx;
+  margin-bottom: 30rpx;
+  position: relative;
+  transform: rotate(-0.5deg);
+  box-shadow: 8rpx 8rpx 0 rgba(0, 0, 0, 0.1);
+  animation: bounceIn 0.6s ease;
+}
+
+.summary-card::before {
+  content: '';
+  position: absolute;
+  top: -15rpx;
+  right: 30rpx;
+  width: 60rpx;
+  height: 60rpx;
+  background: #FFD700;
+  border: 4rpx solid #333;
+  border-radius: 50%;
+  transform: rotate(15deg);
+}
+
+.summary-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  text-align: center;
+  margin-bottom: 30rpx;
+}
+
+.summary-stats {
+  display: flex;
+  justify-content: space-around;
+}
+
+.summary-item {
+  text-align: center;
+}
+
+.summary-number {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333;
+  line-height: 1;
+}
+
+.summary-number.win {
+  color: #4CAF50;
+}
+
+.summary-number.loss {
+  color: #F44336;
+}
+
+.summary-label {
+  font-size: 24rpx;
+  color: #666;
+  margin-top: 8rpx;
+}
+
+/* ======================================================= */
+/*  筛选器 */
+/* ======================================================= */
+
+.filter-bar {
+  display: flex;
+  background: #fff;
+  border: 4rpx solid #333;
+  border-radius: 25rpx;
+  padding: 8rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 6rpx 6rpx 0 rgba(0, 0, 0, 0.1);
+}
+
+.filter-item {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx 15rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #666;
+  border-radius: 20rpx;
+  transition: all 0.2s;
+}
+
+.filter-item.active {
+  background: linear-gradient(45deg, #FF6B6B, #FF8E53);
+  color: white;
+  transform: scale(1.05);
+  box-shadow: 0 4rpx 8rpx rgba(255, 107, 107, 0.3);
+}
+
+/* ======================================================= */
+/*  加载和空状态 */
+/* ======================================================= */
+
+.loading-container, .empty-container {
+  text-align: center;
+  padding: 100rpx 40rpx;
+}
+
+.loading-icon, .empty-icon {
+  font-size: 100rpx;
+  margin-bottom: 30rpx;
+  animation: wiggle 2s infinite;
+}
+
+.loading-text, .empty-title {
+  font-size: 32rpx;
+  color: #666;
+  margin-bottom: 20rpx;
+}
+
+.empty-desc {
+  font-size: 28rpx;
+  color: #999;
+  margin-bottom: 40rpx;
+}
+
+.start-battle-btn {
+  background: linear-gradient(45deg, #4CAF50, #66BB6A);
+  color: white;
+  border: 4rpx solid #333;
+  border-radius: 30rpx;
+  padding: 25rpx 50rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  box-shadow: 6rpx 6rpx 0 #333;
+  transition: all 0.1s;
+}
+
+.start-battle-btn:active {
+  transform: translate(6rpx, 6rpx);
+  box-shadow: none;
+}
+
+/* ======================================================= */
+/*  战绩列表 */
+/* ======================================================= */
+
+.battle-list {
+  position: relative;
+  z-index: 1;
+}
+
+.battle-item {
+  background: #fff;
+  border: 4rpx solid #333;
+  border-radius: 25rpx;
+  margin-bottom: 25rpx;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 6rpx 6rpx 0 rgba(0, 0, 0, 0.1);
+  transition: all 0.2s;
+  animation: slideIn 0.5s ease;
+}
+
+.battle-item:nth-child(odd) {
+  transform: rotate(0.5deg);
+}
+
+.battle-item:nth-child(even) {
+  transform: rotate(-0.5deg);
+}
+
+.battle-item:active {
+  transform: scale(0.98) rotate(0deg);
+}
+
+.battle-item.win {
+  border-color: #4CAF50;
+}
+
+.battle-item.loss {
+  border-color: #F44336;
+}
+
+.battle-item.draw {
+  border-color: #FF9800;
+}
+
+/* 结果标识 */
+.result-badge {
+  position: absolute;
+  top: -5rpx;
+  right: 20rpx;
+  padding: 8rpx 20rpx;
+  border: 3rpx solid #333;
+  border-radius: 0 0 15rpx 15rpx;
+  font-size: 24rpx;
+  font-weight: bold;
+  color: white;
+  z-index: 2;
+  transform: rotate(3deg);
+}
+
+.result-badge.win {
+  background: #4CAF50;
+}
+
+.result-badge.loss {
+  background: #F44336;
+}
+
+.result-badge.draw {
+  background: #FF9800;
+}
+
+.result-icon {
+  margin-right: 8rpx;
+}
+
+/* 对战信息 */
+.battle-info {
+  padding: 30rpx 25rpx 25rpx;
+}
+
+.battle-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25rpx;
+}
+
+.match-type {
+  background: #F0F0F0;
+  color: #666;
+  font-size: 24rpx;
+  padding: 8rpx 15rpx;
+  border-radius: 15rpx;
+  border: 2rpx solid #ddd;
+}
+
+.battle-time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.battle-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+/* 玩家信息 */
+.opponent-info, .user-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.opponent-avatar, .user-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  border: 3rpx solid #333;
+  margin-bottom: 10rpx;
+}
+
+.opponent-name, .user-name {
+  font-size: 24rpx;
+  color: #333;
+  font-weight: bold;
+  text-align: center;
+  max-width: 120rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* VS 区域 */
+.vs-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 0 0 120rpx;
+}
+
+.vs-text {
+  font-size: 24rpx;
+  font-weight: bold;
+  color: #666;
+  margin-bottom: 8rpx;
+}
+
+.score-display {
+  background: linear-gradient(45deg, #667eea, #764ba2);
+  color: white;
+  font-size: 28rpx;
+  font-weight: bold;
+  padding: 8rpx 15rpx;
+  border-radius: 20rpx;
+  border: 3rpx solid #333;
+  box-shadow: 3rpx 3rpx 0 #333;
+}
+
+/* 底部信息 */
+.battle-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 22rpx;
+  color: #999;
+}
+
+.abandon-tag {
+  background: #FFE0B2;
+  color: #F57C00;
+  padding: 4rpx 12rpx;
+  border-radius: 12rpx;
+  border: 2rpx solid #F57C00;
+}
+
+/* 装饰元素 */
+.item-decoration {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 8rpx;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+}
+
+/* ======================================================= */
+/*  底部提示 */
+/* ======================================================= */
+
+.footer-tip {
+  text-align: center;
+  padding: 40rpx 20rpx;
+  font-size: 28rpx;
+  color: #666;
+  background: rgba(255, 255, 255, 0.8);
+  border: 3rpx dashed #ddd;
+  border-radius: 20rpx;
+  margin-top: 20rpx;
+  animation: pulse 3s infinite;
+}
+
+/* ======================================================= */
+/*  响应式适配 */
+/* ======================================================= */
+
+@media (max-width: 750rpx) {
+  .battle-content {
+    flex-direction: column;
+    gap: 20rpx;
+  }
+  
+  .vs-section {
+    flex-direction: row;
+    gap: 15rpx;
+  }
+  
+  .opponent-info, .user-info {
+    flex-direction: row;
+    gap: 15rpx;
+  }
+}
+
+/* ======================================================= */
+/*  特殊效果 */
+/* ======================================================= */
+
+/* 纸张质感 */
+.summary-card, .battle-item {
+  background-image: 
+    radial-gradient(circle at 2px 2px, rgba(255,255,255,.15) 1px, transparent 0);
+  background-size: 16px 16px;
+}
+
+/* 手绘线条效果 */
+.summary-card::after, .battle-item::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border: 1rpx solid rgba(0, 0, 0, 0.05);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* 交互反馈 */
+.battle-item:hover {
+  animation: pulse 0.6s ease;
+}
+
+/* 滚动优化 */
+.battle-list {
+  scroll-behavior: smooth;
+}

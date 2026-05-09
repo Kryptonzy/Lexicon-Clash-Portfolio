@@ -1,0 +1,637 @@
+/**
+ * singleplayergame.wxss
+ * 
+ * 优化字体大小、加粗和按钮尺寸
+ */
+
+/* =================================
+   通用页面样式
+   ================================= */
+  
+   page {
+    background-color: #F8F4E8;
+    height: 100%;
+  }
+  
+  .container {
+    width: 100%;
+    min-height: 100%;
+    box-sizing: border-box;
+  }
+  
+  /* =================================
+     1. 游戏选择界面样式 
+     ================================= */
+  .selection-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 50rpx 40rpx;
+    box-sizing: border-box;
+  }
+  
+  .selection-container .title-container {
+    text-align: center;
+    margin-bottom: 80rpx;
+  }
+  
+  .selection-container .main-title {
+    font-size: 72rpx;
+    font-weight: 900;
+    color: #5D4037;
+    text-shadow: 2rpx 2rpx 0px #fff;
+  }
+  
+  .selection-container .sub-title {
+    font-size: 36rpx;
+    font-weight: 600;
+    color: #A1887F;
+    margin-top: 15rpx;
+  }
+  
+  .selection-container .card-grid {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 50rpx;
+  }
+  
+  .selection-container .game-card {
+    background-color: #fff;
+    border-radius: 30rpx;
+    padding: 40rpx;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 4rpx solid #5D4037;
+    box-shadow: 8rpx 8rpx 0px #D7CCC8;
+    transition: all 0.2s ease-in-out;
+  }
+  
+  .selection-container .game-card:active {
+    transform: translate(4rpx, 4rpx);
+    box-shadow: 4rpx 4rpx 0px #D7CCC8;
+  }
+  
+  .selection-container .card-icon {
+    width: 130rpx;
+    height: 130rpx;
+    margin-bottom: 25rpx;
+  }
+  
+  .selection-container .card-title {
+    font-size: 48rpx;
+    font-weight: 900;
+    color: #5D4037;
+  }
+  
+  .selection-container .card-desc {
+    font-size: 32rpx;
+    font-weight: 600;
+    color: #A1887F;
+    margin-top: 10rpx;
+  }
+  
+  /* =================================
+     2. 通用组件样式
+     ================================= */
+     
+  /* 返回按钮样式 */
+  .wordle-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 20rpx 30rpx;
+    margin-bottom: 20rpx;
+  }
+  
+  .back-btn {
+    color: #5D4037;
+    font-size: 36rpx;
+    font-weight: 700;
+    padding: 15rpx 25rpx;
+    background-color: #fff;
+    border-radius: 15rpx;
+    border: 3rpx solid #5D4037;
+    box-shadow: 3rpx 3rpx 0px #D7CCC8;
+  }
+  
+  .back-btn:active {
+    transform: translate(2rpx, 2rpx);
+    box-shadow: 1rpx 1rpx 0px #D7CCC8;
+  }
+  
+  .placeholder {
+    width: 100rpx;
+  }
+  
+  /* =================================
+     3. Wordle 游戏界面样式
+     ================================= */
+  .wordle-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20rpx;
+    box-sizing: border-box;
+  }
+  
+  .wordle-container .title {
+    font-size: 56rpx;
+    font-weight: 900;
+    color: #5D4037;
+    margin: 30rpx 0;
+    text-shadow: 2rpx 2rpx 0px #fff;
+  }
+  
+  /* 网格样式 */
+  .wordle-container .grid {
+    display: grid;
+    grid-template-rows: repeat(6, 1fr);
+    gap: 12rpx;
+    margin-bottom: 40rpx;
+  }
+  
+  .wordle-container .row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12rpx;
+  }
+  
+  .wordle-container .tile {
+    width: 110rpx;
+    height: 110rpx;
+    border: 4rpx solid #5D4037;
+    border-radius: 8rpx;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 56rpx;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: #5D4037;
+    transition: transform 0.3s, background-color 0.3s, border-color 0.3s;
+    transform-style: preserve-3d;
+    background-color: #fff;
+    box-shadow: 3rpx 3rpx 0px #D7CCC8;
+  }
+  
+  /* 字母状态颜色 */
+  .wordle-container .tile.correct {
+    background-color: #81C784; /* 使用记忆游戏的绿色 */
+    border-color: #5D4037;
+    color: white;
+  }
+  
+  .wordle-container .tile.present {
+    background-color: #FFB74D; /* 使用记忆游戏的橙色 */
+    border-color: #5D4037;
+    color: white;
+  }
+  
+  .wordle-container .tile.absent {
+    background-color: #A1887F; /* 棕色 */
+    border-color: #5D4037;
+    color: white;
+  }
+  
+  /* 键盘样式 */
+  .wordle-container .keyboard {
+    display: flex;
+    flex-direction: column;
+    gap: 12rpx;
+    width: 100%;
+    margin-top: 30rpx;
+  }
+  
+  .wordle-container .kb-row {
+    display: flex;
+    justify-content: center;
+    gap: 10rpx;
+    width: 100%;
+  }
+  
+  .wordle-container .key {
+    height: 90rpx;
+    background-color: #fff;
+    color: #5D4037;
+    font-size: 36rpx;
+    font-weight: 800;
+    border-radius: 12rpx;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    text-transform: uppercase;
+    border: 3rpx solid #5D4037;
+    box-shadow: 3rpx 3rpx 0px #D7CCC8;
+    transition: all 0.1s ease-in;
+  }
+  
+  .wordle-container .key:active {
+    transform: translate(2rpx, 2rpx);
+    box-shadow: 1rpx 1rpx 0px #D7CCC8;
+  }
+  
+  /* 特殊按键，如 Enter 和 Backspace */
+  .wordle-container button[data-key="enter"], 
+  .wordle-container button[data-key="backspace"] {
+    flex: 1.5;
+    font-size: 30rpx;
+  }
+  
+  /* 键盘按键状态颜色 */
+  .wordle-container .key.correct { 
+    background-color: #81C784; 
+    color: white; 
+  }
+  
+  .wordle-container .key.present { 
+    background-color: #FFB74D; 
+    color: white; 
+  }
+  
+  .wordle-container .key.absent { 
+    background-color: #A1887F; 
+    color: white; 
+  }
+  
+  /* 游戏结果提示 */
+  .wordle-container .result-toast {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #5D4037;
+    color: white;
+    padding: 40rpx 50rpx;
+    border-radius: 20rpx;
+    text-align: center;
+    font-size: 36rpx;
+    z-index: 100;
+    border: 4rpx solid #fff;
+    box-shadow: 8rpx 8rpx 0px rgba(0, 0, 0, 0.2);
+  }
+  
+  .wordle-container .target-word {
+    font-weight: 900;
+    text-transform: uppercase;
+    color: #81C784;
+    font-size: 40rpx;
+    margin: 10rpx 0;
+  }
+  
+  .wordle-container .reset-btn {
+    background-color: #81C784;
+    color: white;
+    margin-top: 30rpx;
+    border: 4rpx solid #fff;
+    border-radius: 50rpx;
+    font-size: 38rpx;
+    font-weight: 800;
+    padding: 20rpx 40rpx;
+  }
+  
+  .wordle-container .reset-btn:active {
+    transform: scale(0.97);
+  }
+  
+  /* =================================
+     4. 记忆卡片游戏界面样式
+     ================================= */
+  .memory-match-container {
+    padding: 20rpx;
+    box-sizing: border-box;
+  }
+  
+  /* ---- 难度选择界面 ---- */
+  .memory-match-container .start-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30rpx;
+  }
+  
+  .memory-match-container .game-title {
+    font-size: 64rpx;
+    font-weight: 900;
+    color: #5D4037;
+    margin-bottom: 20rpx;
+  }
+  
+  .memory-match-container .game-rules {
+    font-size: 38rpx;
+    font-weight: 700;
+    color: #A1887F;
+    margin-bottom: 60rpx;
+  }
+  
+  .memory-match-container .difficulty-selector {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 500rpx;
+    gap: 40rpx;
+    margin-bottom: 70rpx;
+  }
+  
+  .memory-match-container .difficulty-btn {
+    color: white;
+    border-radius: 50rpx;
+    font-size: 42rpx;
+    font-weight: 900;
+    padding: 30rpx 40rpx;
+    border: 4rpx solid #5D4037;
+    box-shadow: 6rpx 6rpx 0px rgba(0, 0, 0, 0.15);
+    transition: all 0.1s ease-in;
+    /* 让按钮宽度自适应内容 */
+    width: auto;
+    min-width: 200rpx;
+    text-align: center;
+  }
+  
+  .memory-match-container .difficulty-btn:active {
+    transform: translate(3rpx, 3rpx);
+    box-shadow: 3rpx 3rpx 0px rgba(0, 0, 0, 0.15);
+  }
+  
+  .memory-match-container .difficulty-btn.easy { background-color: #81C784; }
+  .memory-match-container .difficulty-btn.medium { background-color: #FFB74D; }
+  .memory-match-container .difficulty-btn.hard { background-color: #E57373; }
+  
+  /* ---- 排行榜 ---- */
+  .memory-match-container .leaderboard-display-main {
+    width: 95%;
+    background: #fff;
+    border-radius: 20rpx;
+    padding: 25rpx;
+    border: 4rpx solid #5D4037;
+    box-shadow: 8rpx 8rpx 0px #D7CCC8;
+  }
+  
+  .memory-match-container .leaderboard-tabs {
+    display: flex;
+    justify-content: space-around;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 25rpx;
+  }
+  
+  .memory-match-container .tab-item {
+    padding: 18rpx;
+    color: #888;
+    transition: all 0.2s;
+    font-weight: 800;
+    font-size: 32rpx;
+  }
+  
+  .memory-match-container .tab-item.active {
+    color: #E57373;
+    border-bottom: 4rpx solid #E57373;
+  }
+  
+  .memory-match-container .no-record {
+    text-align: center;
+    padding: 40rpx;
+    color: #A1887F;
+    font-size: 32rpx;
+    font-weight: 600;
+  }
+  
+  .memory-match-container .rank-item {
+    display: flex;
+    align-items: center;
+    padding: 18rpx 10rpx;
+    border-bottom: 2rpx dashed #D7CCC8;
+  }
+  
+  .memory-match-container .rank-item:last-child {
+    border-bottom: none;
+  }
+  
+  .memory-match-container .rank-avatar {
+    width: 80rpx;
+    height: 80rpx;
+    border-radius: 50%;
+    margin-right: 20rpx;
+    border: 2rpx solid #D7CCC8;
+  }
+  
+  .memory-match-container .rank-username {
+    flex: 1;
+    color: #5D4037;
+    font-size: 34rpx;
+    font-weight: 700;
+  }
+  
+  .memory-match-container .rank-time {
+    font-weight: 900;
+    color: #81C784;
+    font-size: 36rpx;
+  }
+  
+  /* ---- 游戏进行中界面 ---- */
+  .memory-match-container .status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20rpx;
+    margin-bottom: 30rpx;
+  }
+  
+  .memory-match-container .timer {
+    font-size: 56rpx;
+    font-weight: 900;
+    color: #5D4037;
+    background-color: #fff;
+    padding: 15rpx 35rpx;
+    border-radius: 20rpx;
+    border: 4rpx solid #5D4037;
+    display: flex;
+    align-items: center;
+  }
+  
+  .memory-match-container .timer-icon {
+    width: 52rpx; 
+    height: 52rpx; 
+    margin-right: 15rpx;
+  }
+  
+  .memory-match-container .debug-win-btn {
+    background-color: #E57373;
+    color: white;
+    border: 2rpx solid #5D4037;
+    font-size: 28rpx;
+    font-weight: 800;
+  }
+  
+  .memory-match-container .game-board {
+    display: grid;
+    grid-template-columns: repeat(var(--grid-cols, 3), 1fr);
+    gap: 20rpx;
+    padding: 20rpx;
+  }
+  
+  /* 【关键修复】卡片容器和翻转动画 */
+  .memory-match-container .card-container {
+    aspect-ratio: 3 / 4;
+    perspective: 1000px;
+  }
+  
+  .memory-match-container .card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+    cursor: pointer;
+  }
+  
+  /* 【关键修复】翻转状态 */
+  .memory-match-container .card-inner.is-flipped {
+    transform: rotateY(180deg);
+  }
+  
+  .memory-match-container .card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 16rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 4rpx solid #5D4037;
+    box-sizing: border-box;
+  }
+  
+  /* 【关键修复】卡片背面（默认显示） */
+  .memory-match-container .card-back {
+    background-color: #FFCC80;
+    background-image: repeating-linear-gradient(
+      45deg, 
+      transparent, 
+      transparent 10px, 
+      rgba(255, 255, 255, 0.2) 10px, 
+      rgba(255, 255, 255, 0.2) 20px
+    );
+    /* 背面默认不旋转 */
+    transform: rotateY(0deg);
+  }
+  
+  .memory-match-container .card-logo {
+    width: 60%; 
+    height: 60%;
+    opacity: 0.8;
+  }
+  
+  /* 【关键修复】卡片正面（翻转后显示） */
+  .memory-match-container .card-front {
+    background-color: #FFF9C4;
+    /* 正面默认旋转180度隐藏 */
+    transform: rotateY(180deg);
+    padding: 12rpx;
+    box-sizing: border-box;
+  }
+  
+  .memory-match-container .card-front.is-matched {
+    background-color: #A5D6A7;
+    animation: bounce 0.5s ease-in-out;
+  }
+  
+  @keyframes bounce {
+    0%, 100% { 
+      transform: rotateY(180deg) scale(1); 
+    }
+    50% { 
+      transform: rotateY(180deg) scale(1.1); 
+    }
+  }
+  
+  .memory-match-container .word-content {
+    text-align: center;
+    padding: 8rpx;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .memory-match-container .word-type {
+    font-size: 26rpx;
+    font-weight: 700;
+    color: #A1887F;
+    margin-bottom: 8rpx;
+  }
+  
+  .memory-match-container .word-text {
+    font-size: 34rpx;
+    font-weight: 900;
+    color: #5D4037;
+    word-break: break-all;
+    line-height: 1.3;
+    text-align: center;
+  }
+  
+  /* 响应式适配 */
+  @media screen and (max-width: 480px) {
+    /* 记忆游戏适配 */
+    .memory-match-container .word-text {
+      font-size: 30rpx;
+    }
+    
+    .memory-match-container .game-board {
+      gap: 15rpx;
+      padding: 15rpx;
+    }
+    
+    .memory-match-container .difficulty-btn {
+      font-size: 38rpx;
+    }
+    
+    .memory-match-container .game-title {
+      font-size: 58rpx;
+    }
+    
+    /* Wordle 适配 */
+    .wordle-container .tile {
+      width: 90rpx;
+      height: 90rpx;
+      font-size: 48rpx;
+    }
+    
+    .wordle-container .key {
+      height: 80rpx;
+      font-size: 32rpx;
+    }
+  }
+  
+  /* 超小屏幕适配 */
+  @media screen and (max-width: 375px) {
+    .memory-match-container .word-text {
+      font-size: 26rpx;
+    }
+    
+    .memory-match-container .difficulty-btn {
+      font-size: 36rpx;
+      padding: 25rpx 35rpx;
+    }
+    
+    .wordle-container .tile {
+      width: 80rpx;
+      height: 80rpx;
+      font-size: 42rpx;
+    }
+    
+    .wordle-container .key {
+      height: 70rpx;
+      font-size: 28rpx;
+    }
+  }

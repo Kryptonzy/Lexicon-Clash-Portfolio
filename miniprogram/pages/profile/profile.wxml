@@ -1,0 +1,62 @@
+<!-- pages/profile/profile.wxml -->
+<view class="container">
+  <!-- 用户信息主卡片 -->
+  <view class="profile-card">
+    <image class="avatar" src="{{userInfo.avatarUrl || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+    <view class="nickname">{{userInfo.nickName || '玩家'}}</view>
+  </view>
+
+  <!-- 数据统计卡片 -->
+  <view class="stats-card">
+    <view wx:if="{{isLoading}}" class="loading-stats">
+      <text>加载中...</text>
+    </view>
+    <block wx:else>
+      <view class="stat-item">
+        <view class="stat-value">{{stats.matchesPlayed}}</view>
+        <view class="stat-label">对战场次</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-value">{{stats.winRate}}%</view>
+        <view class="stat-label">胜率</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-value">{{stats.winStreak}}</view>
+        <view class="stat-label">最高连胜</view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 详细统计 -->
+  <view wx:if="{{!isLoading && stats.matchesPlayed > 0}}" class="detail-stats">
+    <view class="detail-item">
+      <text class="detail-label">胜场:</text>
+      <text class="detail-value win">{{stats.totalWins}}</text>
+    </view>
+    <view class="detail-item">
+      <text class="detail-label">负场:</text>
+      <text class="detail-value loss">{{stats.totalLosses}}</text>
+    </view>
+    <view class="detail-item">
+      <text class="detail-label">当前连胜:</text>
+      <text class="detail-value {{stats.currentStreak > 0 ? 'streak' : ''}}">{{stats.currentStreak}}</text>
+    </view>
+  </view>
+
+  <!-- 功能菜单列表 -->
+  <view class="menu-list">
+    <view class="menu-item" bind:tap="onChangeIdentity">
+      <text>修改身份</text>
+    </view>
+    <view class="menu-item" bind:tap="onViewBattleHistory">
+      <text>我的战绩</text>
+      <text wx:if="{{stats.matchesPlayed > 0}}" class="battle-count">({{stats.matchesPlayed}}场)</text>
+    </view>
+    <view class="menu-item" bind:tap="onAboutUs">
+      <text>关于我们</text>
+    </view>
+  </view>
+  
+  <!-- 退出登录按钮 -->
+  <button class="logout-btn" bind:tap="onLogout">退出登录</button>
+</view>

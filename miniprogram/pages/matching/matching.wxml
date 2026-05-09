@@ -1,0 +1,67 @@
+<view class="container matching-page">
+
+<!-- 顶部导航 -->
+<view class="header">
+  <view class="back-button" bindtap="goBack">
+    <text>←</text> 返回
+  </view>
+  <view class="title">
+    <text>正在匹配对手</text>
+    <text class="emoji">✨</text>
+  </view>
+</view>
+
+<!-- 匹配状态和用户信息 -->
+<view class="match-status-area">
+  <view class="status-message">
+    <text>{{matchStatusText}}</text>
+    <text class="emoji" wx:if="{{matching}}">⏳</text>
+  </view>
+  
+  <view class="user-profile-card">
+    <!-- 这里使用 userInfo.avatarUrl -->
+    <image class="avatar" src="{{userInfo.avatarUrl || '/images/default-avatar.png'}}"></image>
+    <view class="user-details">
+      <!-- 这里使用 userInfo.nickName -->
+      <text class="nickName">{{userInfo.nickName}}</text>
+      <!-- 这里使用 userInfo.identityLevel -->
+      <text class="level">Lv. {{userInfo.identityLevel || '未知'}}</text>
+    </view>
+  </view>
+
+  <view class="opponent-info-card" wx:if="{{opponentInfo && matching}}">
+    <view class="card-header">匹配到对手了！</view>
+    <view class="opponent-details">
+      <!-- 这里使用 opponentInfo.avatarUrl -->
+      <image class="avatar" src="{{opponentInfo.avatarUrl || '/images/default-avatar.png'}}"></image>
+      <view class="user-details">
+        <!-- 这里使用 opponentInfo.nickName -->
+        <text class="nickName">{{opponentInfo.nickName}}</text>
+        <!-- 这里使用 opponentInfo.identityLevel -->
+        <text class="level">Lv. {{opponentInfo.identityLevel || '未知'}}</text>
+      </view>
+    </view>
+  </view>
+  <view class="opponent-placeholder" wx:else>
+      <text>正在寻找一个可爱的小伙伴...</text>
+  </view>
+</view>
+
+<!-- 操作按钮 -->
+<view class="action-buttons">
+  <button 
+    class="action-button {{matching ? 'active' : ''}}" 
+    bindtap="startMatch" 
+    loading="{{matching}}" 
+    disabled="{{matching}}">
+    {{matching ? '匹配中...' : '开始匹配'}}
+  </button>
+  <button 
+    class="cancel-button" 
+    bindtap="cancelMatch" 
+    wx:if="{{matching || matchStatusText === '您已在匹配队列中'}}">
+    取消匹配
+  </button>
+</view>
+
+</view>

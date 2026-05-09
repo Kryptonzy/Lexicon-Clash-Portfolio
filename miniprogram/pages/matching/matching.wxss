@@ -1,0 +1,172 @@
+/* 基础容器和布局 */
+.container {
+  width: 100%;
+  min-height: 100vh; /* 占满整个视口 */
+  box-sizing: border-box;
+  padding: 20rpx;
+  background-color: #f8f0e8; /* 柔和的米白色背景 */
+  color: #503c3c; /* 深棕色文字 */
+  font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif; /* 字体选择 */
+}
+
+/* 标题和头部 */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40rpx;
+  padding: 20rpx;
+  background-color: #ffebe6; /* 淡粉色背景 */
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+.header .back-button {
+  font-size: 32rpx;
+  display: flex;
+  align-items: center;
+  color: #8a4e4e; /* 柔和的红褐色 */
+}
+.header .back-button text {
+  margin-right: 10rpx;
+  font-weight: bold;
+}
+.header .title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #a45a52; /* 更深的红褐色 */
+  display: flex;
+  align-items: center;
+}
+.header .title .emoji {
+  font-size: 44rpx;
+  margin-left: 10rpx;
+}
+
+/* 匹配状态和用户信息区域 */
+.match-status-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #ffffff;
+  border-radius: 20rpx;
+  padding: 40rpx;
+  margin-bottom: 40rpx;
+  box-shadow: 0 4rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+.status-message {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #503c3c;
+  margin-bottom: 30rpx;
+  display: flex;
+  align-items: center;
+}
+.status-message .emoji {
+  font-size: 40rpx;
+  margin-left: 15rpx;
+  animation: spin 1.5s linear infinite; /* 旋转动画 */
+}
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* 用户信息卡片 */
+.user-profile-card, .opponent-info-card {
+  background-color: #fffaf0; /* 淡奶油色 */
+  border-radius: 15rpx;
+  padding: 20rpx;
+  margin-bottom: 20rpx;
+  border: 1rpx solid #eee0d5; /* 浅棕色边框 */
+  width: 90%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.user-profile-card .avatar, .opponent-info-card .avatar {
+  width: 90rpx;
+  height: 90rpx;
+  border-radius: 50%;
+  margin-bottom: 15rpx;
+  background-color: #eee; /* 占位背景色 */
+}
+.user-details {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+.nickName {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #8a4e4e;
+}
+.level {
+  font-size: 26rpx;
+  color: #a45a52;
+  margin-top: 4rpx;
+}
+.opponent-info-card .card-header {
+  font-size: 30rpx;
+  color: #a45a52;
+  margin-bottom: 15rpx;
+  font-weight: bold;
+}
+.opponent-details {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 占位提示 */
+.opponent-placeholder {
+  font-size: 30rpx;
+  color: #a45a52;
+  margin-top: 30rpx;
+  padding: 30rpx;
+  border: 2rpx dashed #ffdddd; /* 淡粉色虚线 */
+  border-radius: 15rpx;
+  width: 90%;
+}
+
+/* 操作按钮区域 */
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* 操作按钮 */
+.action-button {
+  background-color: #ff8c69; /* 可爱的橙红色 */
+  color: #ffffff;
+  border-radius: 40rpx; /* 极度圆润 */
+  padding: 25rpx 50rpx;
+  font-size: 36rpx;
+  font-weight: bold;
+  margin-top: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 6rpx 12rpx rgba(255, 140, 105, 0.4);
+  transition: all 0.3s ease;
+}
+.action-button:active {
+  transform: translateY(3rpx);
+  box-shadow: 0 3rpx 6rpx rgba(255, 140, 105, 0.6);
+}
+.action-button[disabled] {
+  background-color: #ccc;
+  box-shadow: none;
+}
+
+/* 取消按钮 */
+.cancel-button {
+  background-color: #cccccc; /* 灰色 */
+  color: #503c3c;
+  border-radius: 40rpx;
+  padding: 20rpx 40rpx;
+  font-size: 30rpx;
+  margin-top: 10rpx;
+}
+.cancel-button:active {
+  background-color: #bbbbbb;
+}

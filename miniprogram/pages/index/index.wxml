@@ -1,0 +1,56 @@
+<view class="container">
+  <!-- 页面头部和内容部分，如果你有自己的设计，可以保留 -->
+  <view class="header">
+    <image class="logo" src="/images/logo.png" mode="aspectFit" />
+    <view class="title-container">
+      <text class="title">Lexicon Clash</text>
+      <text class="subtitle">英语词汇比拼</text>
+    </view>
+  </view>
+
+  <view class="content">
+    <view class="welcome-card">
+      <text class="welcome-text">欢迎来到词汇战场！</text>
+      <text class="description">通过有趣的对战游戏，轻松学习英语词汇</text>
+    </view>
+  </view>
+
+  <!-- 页脚登录区【这是主要修改部分】 -->
+  <view class="footer">
+    <view class="avatar-wrapper">
+      <!-- open-type="chooseAvatar" 用于弹出微信头像选择器 -->
+      <button class="avatar-btn" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
+        <!-- 如果没有 avatarUrl，就显示一个默认头像 -->
+        <image class="avatar-img" src="{{ avatarUrl || '/images/default-avatar.png' }}"></image>
+        <view class="avatar-edit-tip">点击修改头像</view>
+      </button>
+    </view>
+    
+    <view class="nickname-wrapper">
+      <text class="nickname-label">昵称：</text>
+      <!-- type="nickname" 用于弹出微信昵称填写/选择界面 -->
+      <input 
+        class="nickname-input" 
+        type="nickname" 
+        placeholder="请输入或选择昵称"
+        bind:blur="onNicknameInput"
+        value="{{nickName}}"
+      />
+    </view>
+
+    <!-- 最终的确认按钮 -->
+    <button 
+      class="login-btn" 
+      bindtap="handleLogin"
+      loading="{{loading}}"
+      disabled="{{loading}}"
+    >
+      <text class="login-text">{{loading ? '处理中...' : '进入游戏'}}</text>
+    </button>
+
+    <view class="agreement-text">
+      登录即代表您已阅读并同意
+      <text class="link">《用户协议》</text>与<text class="link">《隐私政策》</text>
+    </view>
+  </view>
+</view>

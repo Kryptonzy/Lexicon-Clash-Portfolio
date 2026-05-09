@@ -1,0 +1,39 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/identity/identity",
+    "pages/game/game",
+    "pages/battle/battle",
+    "pages/profile/profile",
+    "pages/room/room",
+    "pages/matching/matching",
+    "pages/singleplayergame/singleplayergame",
+    "pages/battleHistory/battleHistory"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#FDE2E6", 
+    "navigationBarTitleText": "游戏大厅", 
+    "navigationBarTextStyle": "black", 
+    "backgroundColor": "#FAF6F0" 
+  },
+  "tabBar": {
+    "custom": false, 
+    "color": "#A0A0A0", 
+    "selectedColor": "#1E90FF", 
+    "backgroundColor": "#FFFFFF", 
+    "borderStyle": "white", 
+    "list": [
+      {
+        "pagePath": "pages/game/game",
+        "text": "游戏"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "cloud": true
+}

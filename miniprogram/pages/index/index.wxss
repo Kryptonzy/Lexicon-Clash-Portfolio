@@ -1,0 +1,402 @@
+/* index.wxss - 可爱手绘风格 */
+page {
+  /* 柔和的背景色，像手绘纸张 */
+  background: #FFF9F0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 40rpx 30rpx;
+  box-sizing: border-box;
+  font-family: 'FZCuYuan-M03', 'PingFang SC', sans-serif;
+}
+
+/* 头部样式 */
+.header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 60rpx;
+}
+
+.logo {
+  width: 120rpx;
+  height: 120rpx;
+  margin-right: 20rpx;
+  border-radius: 50%; /* 圆形图标 */
+  /* 手绘风格边框 */
+  border: 6rpx solid #FFB6C1;
+  box-shadow: 2rpx 2rpx 0 #FF8DA1, 4rpx 4rpx 0 #FF8DA1, 6rpx 6rpx 12rpx rgba(0, 0, 0, 0.15);
+}
+
+.title-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  font-size: 48rpx;
+  font-weight: 600;
+  color: #FF6B8B;
+  margin-bottom: 8rpx;
+  letter-spacing: 1px;
+  /* 手绘风格文字阴影 */
+  text-shadow: 2rpx 2rpx 0 #FFC2D1, 4rpx 4rpx 4rpx rgba(255, 107, 139, 0.2);
+}
+
+.subtitle {
+  font-size: 30rpx;
+  color: #FF8DA1;
+  font-weight: 500;
+}
+
+/* 内容区域样式 */
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* 欢迎卡片样式 - 手绘风格 */
+.welcome-card {
+  background: #FFEBF5;
+  padding: 40rpx 30rpx;
+  border-radius: 30rpx;
+  /* 手绘风格边框 */
+  border: 5rpx solid #FFC2D1;
+  box-shadow: 4rpx 4rpx 0 #FFB6C1, 8rpx 8rpx 20rpx rgba(0, 0, 0, 0.1);
+  margin-bottom: 60rpx;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  /* 手绘风格不规则形状 */
+  transform: rotate(-1deg);
+}
+
+.welcome-text {
+  font-size: 38rpx;
+  font-weight: 600;
+  color: #FF6B8B;
+  display: block;
+  margin-bottom: 20rpx;
+  /* 手绘风格文字 */
+  text-shadow: 1rpx 1rpx 0 #FFC2D1;
+}
+
+.description {
+  font-size: 30rpx;
+  color: #FF8DA1;
+  display: block;
+  line-height: 1.6;
+}
+
+/* 特色功能样式 */
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30rpx;
+  margin-bottom: 80rpx;
+  /* 稍微倾斜整个容器 */
+  transform: rotate(1deg);
+}
+
+.feature-item {
+  background: #E6F9FF;
+  border-radius: 25rpx;
+  padding: 30rpx 20rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* 手绘风格边框 */
+  border: 4rpx solid #A0E6FF;
+  box-shadow: 3rpx 3rpx 0 #86CEFA, 6rpx 6rpx 12rpx rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease;
+  /* 每个卡片有稍微不同的旋转角度 */
+  transform: rotate(calc(var(--i, 0) * 2deg - 2deg));
+}
+
+.feature-item:nth-child(1) { --i: 0; }
+.feature-item:nth-child(2) { --i: 1; }
+.feature-item:nth-child(3) { --i: 2; }
+
+.feature-item:active {
+  transform: scale(0.95) rotate(calc(var(--i, 0) * 2deg - 2deg));
+}
+
+.feature-icon {
+  width: 80rpx;
+  height: 80rpx;
+  margin-bottom: 20rpx;
+  /* 添加可爱阴影 */
+  filter: drop-shadow(2rpx 2rpx 0 #A0E6FF);
+}
+
+.feature-text {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #6BB5FF;
+  /* 手绘风格文字 */
+  text-shadow: 1rpx 1rpx 0 #C4E8FF;
+}
+
+/* 页脚样式 */
+.footer {
+  padding: 30rpx 0;
+  margin-top: auto;
+}
+
+/* 登录按钮样式 - 可爱手绘风格 */
+.login-btn {
+  background: #FFCEF3;
+  border: 5rpx solid #FF9AE0;
+  border-radius: 60rpx;
+  color: white;
+  font-size: 34rpx;
+  font-weight: 600;
+  height: 98rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* 手绘风格阴影 */
+  box-shadow: 4rpx 4rpx 0 #FF78D7, 8rpx 8rpx 16rpx rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  /* 轻微的旋转 */
+  transform: rotate(-1deg);
+}
+
+.login-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: skewX(-25deg);
+  transition: all 0.5s ease;
+}
+
+.login-btn:active {
+  transform: scale(0.97) rotate(-1deg);
+  box-shadow: 2rpx 2rpx 0 #FF78D7, 4rpx 4rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.login-btn:active::before {
+  left: 100%;
+}
+
+.login-btn[disabled] {
+  background: #F5E1F0;
+  border-color: #E0C0DA;
+  box-shadow: none;
+}
+
+.login-text {
+  position: relative;
+  z-index: 1;
+  color: #FF45C6;
+  /* 手绘风格文字 */
+  text-shadow: 1rpx 1rpx 0 #FFC2EB;
+}
+
+/* 添加手绘风格的装饰元素 */
+.container::before {
+  content: "";
+  position: fixed;
+  top: 15%;
+  left: 5%;
+  width: 100rpx;
+  height: 100rpx;
+  background: #FFC2D1;
+  border-radius: 50%;
+  opacity: 0.3;
+  z-index: -1;
+}
+
+.container::after {
+  content: "";
+  position: fixed;
+  bottom: 20%;
+  right: 10%;
+  width: 150rpx;
+  height: 150rpx;
+  background: #A0E6FF;
+  border-radius: 50%;
+  opacity: 0.2;
+  z-index: -1;
+}
+/* ... 原有的 wxss 代码 ... */
+
+/* 页脚样式 */
+.footer {
+  padding: 20rpx 0;
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30rpx; /* 元素间距 */
+}
+
+/* 头像区域 */
+.avatar-wrapper {
+  margin-bottom: 20rpx;
+}
+.avatar-btn {
+  width: 180rpx;
+  height: 180rpx;
+  padding: 0;
+  border-radius: 50%;
+  border: 6rpx solid #FFB6C1;
+  box-shadow: 4rpx 4rpx 0 #FF8DA1, 8rpx 8rpx 16rpx rgba(0,0,0,0.1);
+  position: relative;
+  overflow: visible; /* 让提示能溢出 */
+}
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+.avatar-edit-tip {
+  position: absolute;
+  bottom: -10rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #FF6B8B;
+  color: white;
+  font-size: 20rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 10rpx;
+  white-space: nowrap;
+}
+
+/* 昵称区域 */
+.nickname-wrapper {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  background-color: #fff;
+  border-radius: 20rpx;
+  padding: 15rpx 30rpx;
+  border: 4rpx solid #FFC2D1;
+  box-sizing: border-box;
+}
+.nickname-label {
+  font-size: 30rpx;
+  color: #FF8DA1;
+  margin-right: 15rpx;
+}
+.nickname-input {
+  flex: 1;
+  font-size: 30rpx;
+  color: #5D4037;
+}
+
+/* 登录按钮样式调整 */
+.login-btn {
+  width: 100%;
+  margin-top: 20rpx;
+  /* 其他样式可复用 */
+}
+
+/* 协议文本 */
+.agreement-text {
+  font-size: 24rpx;
+  color: #aaa;
+  margin-top: 20rpx;
+}
+.agreement-text .link {
+  color: #FF8DA1;
+  text-decoration: underline;
+}
+/* 页脚样式 */
+.footer {
+  padding: 20rpx 0;
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30rpx; /* 元素间距 */
+}
+
+/* 头像区域 */
+.avatar-wrapper {
+  margin-bottom: 20rpx;
+}
+.avatar-btn {
+  width: 180rpx;
+  height: 180rpx;
+  padding: 0;
+  border-radius: 50%;
+  border: 6rpx solid #FFB6C1;
+  box-shadow: 4rpx 4rpx 0 #FF8DA1, 8rpx 8rpx 16rpx rgba(0,0,0,0.1);
+  position: relative;
+  overflow: visible; /* 让提示能溢出 */
+  background-color: #fff; /* 防止按钮默认灰色背景 */
+}
+.avatar-btn::after {
+  border: none; /* 去除按钮默认边框 */
+}
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+.avatar-edit-tip {
+  position: absolute;
+  bottom: -10rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #FF6B8B;
+  color: white;
+  font-size: 20rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 10rpx;
+  white-space: nowrap;
+}
+
+/* 昵称区域 */
+.nickname-wrapper {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  background-color: #fff;
+  border-radius: 20rpx;
+  padding: 15rpx 30rpx;
+  border: 4rpx solid #FFC2D1;
+  box-sizing: border-box;
+}
+.nickname-label {
+  font-size: 30rpx;
+  color: #FF8DA1;
+  margin-right: 15rpx;
+}
+.nickname-input {
+  flex: 1;
+  font-size: 30rpx;
+  color: #5D4037;
+}
+
+/* 登录按钮样式调整 */
+.login-btn {
+  width: 100%;
+  margin-top: 20rpx;
+  /* 其他样式可复用你原来的设计 */
+}
+
+/* 协议文本 */
+.agreement-text {
+  font-size: 24rpx;
+  color: #aaa;
+  margin-top: 20rpx;
+}
+.agreement-text .link {
+  color: #FF8DA1;
+  text-decoration: underline;
+}

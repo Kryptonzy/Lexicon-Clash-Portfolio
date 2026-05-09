@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "我的战绩",
+  "navigationStyle": "default",
+  "navigationBarBackgroundColor": "#FFF9E6",
+  "navigationBarTextStyle": "black",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "backgroundColor": "#FFF9E6"
+}

@@ -1,0 +1,98 @@
+<view class="battle-container">
+  <!-- 顶部信息栏 -->
+  <view class="top-bar">
+    <view class="players-info">
+      <view class="player" wx:for="{{players}}" wx:key="userId">
+        <image class="avatar" src="{{item.avatarUrl}}" />
+        <view class="player-info">
+          <text class="nickname">{{item.nickName}}</text>
+          <text class="score">{{item.score}}分</text>
+        </view>
+        <view class="is-current" wx:if="{{item.userId === userInfo._id}}">你</view>
+      </view>
+    </view>
+    
+    <view class="progress">
+      <text>{{currentQuestionIndex + 1}}/{{totalQuestions}}</text>
+    </view>
+  </view>
+
+  <!-- 游戏内容区 -->
+  <view class="game-content">
+    <!-- 答题阶段 -->
+    <view wx:if="{{gamePhase === 'answering'}}" class="question-container">
+      <!-- 倒计时 -->
+      <view class="timer">
+        <view class="timer-circle">
+          <text class="timer-text">{{timeRemaining}}</text>
+        </view>
+      </view>
+
+      <!-- 题目 -->
+      <view class="question">
+        <view class="question-title">请选择单词的中文含义：</view>
+        <view class="word">{{currentQuestion.word}}</view>
+      </view>
+
+      <!-- 选项 -->
+      <view class="options">
+        <view 
+          class="option {{selectedAnswer === item ? 'selected' : ''}} {{hasSubmitted ? 'disabled' : ''}}"
+          wx:for="{{currentQuestion.options}}" 
+          wx:key="index"
+          data-answer="{{item}}"
+          bindtap="selectAnswer"
+        >
+          <text class="option-label">{{String.fromCharCode(65 + index)}}</text>
+          <text class="option-text">{{item}}</text>
+        </view>
+      </view>
+
+    </view>
+
+    <!-- 等待阶段 -->
+    <view wx:if="{{gamePhase === 'loading' || gamePhase === 'waiting_for_first_question' || gamePhase === 'waiting_for_next_question'}}" class="waiting-container">
+      <view class="waiting-icon">⏳</view>
+      <view class="waiting-text">
+        <text wx:if="{{gamePhase === 'loading'}}">游戏加载中...</text>
+        <text wx:if="{{gamePhase === 'waiting_for_first_question'}}">准备开始第一题</text>
+        <text wx:if="{{gamePhase === 'waiting_for_next_question'}}">准备下一题</text>
+      </view>
+    </view>
+
+    <!-- 游戏结束 -->
+    <view wx:if="{{gamePhase === 'game_finished'}}" class="finished-container">
+      <view class="finished-icon">🎉</view>
+      <view class="finished-text">游戏结束！</view>
+      <view class="finished-subtitle">正在跳转到结果页面...</view>
+    </view>
+  </view>
+
+  <!-- 答题结果弹窗 - 修复数据绑定 -->
+  <view wx:if="{{showResult}}" class="result-overlay">
+    <view class="result-popup">
+      <view class="result-icon">
+        <text wx:if="{{resultInfo.isCorrect}}">✅</text>
+        <text wx:else>❌</text>
+      </view>
+      <view class="result-text">
+        <text>{{resultInfo.message}}</text>
+      </view>
+      <view class="result-score" wx:if="{{resultInfo.points > 0}}">
+        <text>+{{resultInfo.points}}分</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 整场游戏结果弹窗 -->
+  <view wx:if="{{showGameResult}}" class="game-result-overlay">
+    <view class="game-result-popup">
+      <view class="game-result-title">{{gameResult.text}}</view>
+      <view class="final-scores">
+        <view class="my-score">我的得分：{{gameResult.myInfo.score}}</view>
+        <view class="opponent-score">对手得分：{{gameResult.opponentInfo.score}}</view>
+      </view>
+      <button bindtap="goHome">返回首页</button>
+    </view>
+  </view>
+</view>

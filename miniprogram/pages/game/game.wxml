@@ -1,0 +1,40 @@
+<!-- pages/game/game.wxml -->
+<view class="container">
+  <!-- 用户信息展示区 (代码无变化) -->
+  <view class="user-profile-card">
+    <image class="avatar" src="{{userInfo.avatarUrl || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+    <view class="nickname">{{userInfo.nickName || '玩家'}}</view>
+    <view class="identity-tag">{{identityText}}</view>
+  </view>
+
+  <!-- 游戏标题 (代码无变化) -->
+  <view class="title-container">
+    <text class="main-title">Lexicon-Clash</text>
+    <text class="sub-title">准备好迎接挑战了吗？</text>
+  </view>
+
+  <!-- 游戏模式选择区 -->
+  <view class="mode-selection">
+    <!-- 随机匹配 (代码无变化) -->
+    <view class="mode-card random-match" bind:tap="onStartRandomMatch">
+      <text class="mode-title">随机匹配</text>
+      <text class="mode-desc">与实力相近的玩家一决高下</text>
+    </view>
+
+    <!-- 【已修改】单人模式 -->
+    <view class="mode-card single-mode" bind:tap="onStartSinglePlayerMode">
+      <text class="mode-title">单人模式</text>
+      <text class="mode-desc">在自己的节奏中练习和提升</text>
+    </view>
+
+    <!-- 好友对战 (代码无变化) -->
+    <view class="mode-card friend-battle" bind:tap="onStartFriendBattle">
+      <text class="mode-title">好友对战</text>
+      <text class="mode-desc">邀请好友，开启私人对局</text>
+    </view>
+  </view>
+
+  <view class="footer-text">
+    © 2025 Lexicon-Clash
+  </view>
+</view>
